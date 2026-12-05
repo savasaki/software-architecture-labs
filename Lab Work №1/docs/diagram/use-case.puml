@@ -1,0 +1,63 @@
+@startuml
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam dpi 130
+skinparam nodesep 23
+skinparam ranksep 48
+skinparam ArrowColor #536577
+skinparam ArrowFontColor #30465A
+skinparam ArrowFontSize 12
+skinparam actor {
+  BorderColor #324B5C
+  BackgroundColor #FFFFFF
+  FontColor #172E3C
+}
+skinparam usecase {
+  BorderColor #476B7F
+  BackgroundColor #EFF6F9
+  FontColor #152F3E
+}
+skinparam rectangle {
+  BorderColor #8AA1AF
+  BackgroundColor #FFFFFF
+  FontColor #213E4D
+}
+
+actor "Покупатель" as Buyer
+actor "Партнёрская\nплощадка" as Marketplace
+actor "Партнёрский\nмессенджер" as Messenger
+actor "Менеджер\nпродаж" as Manager
+
+rectangle "Система продажи билетов на концерты" {
+  usecase "<size:12>UC-01 [FR-01]</size>\nПосмотреть свободные места" as UC01
+  usecase "<size:12>UC-02 [FR-02]</size>\nКупить билет" as UC02
+  usecase "<size:12>UC-03 [FR-03]</size>\nЗакрепить место за билетом" as UC03
+  usecase "<size:12>UC-04 [FR-04]</size>\nВернуть билет" as UC04
+  usecase "<size:12>UC-05 [FR-05]</size>\nОформить подписку" as UC05
+  usecase "<size:12>UC-06 [FR-06]</size>\nКупить билет\nдо общего старта" as UC06
+  usecase "<size:12>UC-07 [FR-07]</size>\nПолучить приоритетное\nуведомление" as UC07
+  usecase "<size:12>UC-08 [FR-08]</size>\nЗадать время начала продаж" as UC08
+}
+
+Buyer -- UC01
+Buyer -- UC02
+Buyer -- UC04
+Buyer -- UC05
+Buyer -- UC06
+Buyer -- UC07
+UC01 -- Marketplace
+UC02 -- Marketplace
+UC04 -- Marketplace
+UC07 -- Messenger
+UC08 -- Manager
+UC06 .right.> UC02 : <<include>>
+UC02 .down.> UC03 : <<include>>
+
+' Невидимые связи выравнивают акторов за правой границей системы.
+UC03 -[hidden]-> Marketplace
+UC03 -[hidden]-> Messenger
+UC03 -[hidden]-> Manager
+@enduml
